@@ -25,6 +25,13 @@ html.intro-open body> :not(.frost-intro){visibility:hidden}
 .frost-intro .intro-enter{display:inline-block;border:1px solid #c6f3ff;background:#d9f6ff;color:#08253f;padding:16px 30px;text-decoration:none;font:700 .8rem/1.4 system-ui,sans-serif;letter-spacing:.18em;box-shadow:0 0 32px #8ceaff66;transition:background .2s,box-shadow .2s}
 .frost-intro .intro-enter:hover,.frost-intro .intro-enter:focus-visible{background:white;box-shadow:0 0 45px #b6f4ff;outline:2px solid white;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){.frost-intro .intro-enter{transition:none}}
+html.intro-open body>.entry-storm{visibility:visible}
+.entry-storm{position:fixed;inset:0;z-index:100000;overflow:hidden;pointer-events:auto;isolation:isolate;transition:opacity .65s ease}
+.entry-storm:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#fff,#d6f4ff 65%,#a9d9ee);animation:ice-whiteout .85s ease-in forwards;z-index:-1}
+.entry-storm span{position:absolute;left:var(--x);top:var(--y);font-size:var(--size);line-height:1;color:#fff;text-shadow:0 0 9px #5cb4e6,0 0 20px #fff;opacity:0;animation:snow-sweep 1s var(--delay) cubic-bezier(.2,.5,.45,1) both}
+.entry-storm.storm-clear{opacity:0;pointer-events:none}
+@keyframes ice-whiteout{0%{opacity:0}35%{opacity:.25}100%{opacity:1}}
+@keyframes snow-sweep{0%{opacity:0;transform:translate(-35vw,-35vh) rotate(0deg) scale(.5)}25%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(40vw,45vh) rotate(var(--spin)) scale(1.5)}}
 </style><script>if(!location.hash){document.documentElement.classList.add('intro-open')}</script>
 </head>
 <body>
@@ -40,7 +47,14 @@ html.intro-open body> :not(.frost-intro){visibility:hidden}
 </div>
 </section>
 <script>
-(function(){var root=document.documentElement;function sync(){root.classList.toggle('intro-open',!location.hash)}window.addEventListener('hashchange',sync);document.getElementById('enter-portfolio').addEventListener('click',function(){root.classList.remove('intro-open')});})();
+(function(){var root=document.documentElement;function sync(){root.classList.toggle('intro-open',!location.hash)}window.addEventListener('hashchange',sync);document.getElementById('enter-portfolio').addEventListener('click',function(e){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){root.classList.remove('intro-open');return}
+e.preventDefault();if(root.classList.contains('snow-entering'))return;root.classList.add('snow-entering');
+var storm=document.createElement('div');storm.className='entry-storm';storm.setAttribute('aria-hidden','true');document.body.appendChild(storm);
+for(var i=0;i<90;i++){var flake=document.createElement('span');flake.textContent=['❄','❅','❆'][i%3];flake.style.setProperty('--x',(Math.random()*120-20)+'vw');flake.style.setProperty('--y',(Math.random()*110-10)+'vh');flake.style.setProperty('--size',(12+Math.random()*66)+'px');flake.style.setProperty('--delay',(Math.random()*.48)+'s');flake.style.setProperty('--spin',(Math.random()*360-180)+'deg');storm.appendChild(flake)}
+setTimeout(function(){root.classList.remove('intro-open');location.hash='home';storm.classList.add('storm-clear');},850);
+setTimeout(function(){storm.remove();root.classList.remove('snow-entering');var heading=document.getElementById('hero-title');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}},1550);
+});})();
 </script>
   <a class="skip-link" href="#main">Skip to main content</a>
 
