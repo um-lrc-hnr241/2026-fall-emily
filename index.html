@@ -7,8 +7,41 @@
   <meta name="description" content="A shared home for our group's journals, builds, and ideas.">
   <title>Frostline | Honors 241 — Philosophy of Mind through Westworld</title>
   <link rel="stylesheet" href="styles.css">
+<style>
+.frost-intro{display:none}
+body:has(.frost-intro:target) .frost-intro{display:none}
+html.intro-open body{overflow:hidden}
+html.intro-open .frost-intro{display:grid}
+html.intro-open body> :not(.frost-intro){visibility:hidden}
+.frost-intro{position:fixed;inset:0;z-index:99999;place-items:center;overflow:auto;isolation:isolate;background:#06172d;color:#f4fbff;text-align:center;padding:clamp(18px,5vw,70px);box-sizing:border-box;font-family:Georgia,serif}
+.frost-intro:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 43%,#c9faff 0%,#4ea7d0 12%,#123f68 36%,#031023 80%);opacity:.9}
+.frost-intro:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#020d20a8,#071a3560,#020d20a8),url("images/shattered-ice.svg") center/cover no-repeat}
+.frost-intro-inner{width:min(100%,900px);padding:clamp(22px,5vw,65px) 12px;box-sizing:border-box;border-top:1px solid #a5e9ff88;border-bottom:1px solid #a5e9ff88;background:radial-gradient(ellipse,#06182caa,transparent 80%);text-shadow:0 2px 18px #001023}
+.frost-intro .intro-kicker{font:600 clamp(.65rem,1.6vw,.85rem)/1.8 system-ui,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#d1f4ff}
+.frost-intro h1{font-size:clamp(2.8rem,11vw,8.5rem);letter-spacing:.075em;line-height:1;margin:.35em 0 .15em;color:white;text-shadow:0 0 30px #70d9ff99,0 4px 22px #00172d}
+.frost-intro .intro-team{font:600 clamp(1rem,3vw,1.7rem)/1.5 system-ui,sans-serif;letter-spacing:.35em;color:#d6f5ff;margin:0}
+.frost-intro .intro-course{font-size:clamp(1rem,2.5vw,1.5rem);margin:1.3em 0 .3em}
+.frost-intro .intro-tagline{font-style:italic;color:#d5f0ff;font-size:clamp(1rem,2.5vw,1.4rem);margin:1.6em 0}
+.frost-intro .intro-enter{display:inline-block;border:1px solid #c6f3ff;background:#d9f6ff;color:#08253f;padding:16px 30px;text-decoration:none;font:700 .8rem/1.4 system-ui,sans-serif;letter-spacing:.18em;box-shadow:0 0 32px #8ceaff66;transition:background .2s,box-shadow .2s}
+.frost-intro .intro-enter:hover,.frost-intro .intro-enter:focus-visible{background:white;box-shadow:0 0 45px #b6f4ff;outline:2px solid white;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.frost-intro .intro-enter{transition:none}}
+</style><script>if(!location.hash){document.documentElement.classList.add('intro-open')}</script>
 </head>
 <body>
+<section class="frost-intro" aria-labelledby="intro-title">
+<div class="frost-intro-inner">
+<p class="intro-kicker">University of Michigan &nbsp;·&nbsp; Honors 241 &nbsp;·&nbsp; Fall 2026</p>
+<p aria-hidden="true" style="font-size:2rem;color:#b9edff;margin:0">❄</p>
+<h1 id="intro-title">FROSTLINE</h1>
+<p class="intro-team">TEAM EMILY</p>
+<p class="intro-course">Philosophy of Mind through <em>Westworld</em></p>
+<p class="intro-tagline">When Reality Shatters, What Remains?</p>
+<a class="intro-enter" href="#home" id="enter-portfolio">ENTER THE PORTFOLIO &nbsp; →</a>
+</div>
+</section>
+<script>
+(function(){var root=document.documentElement;function sync(){root.classList.toggle('intro-open',!location.hash)}window.addEventListener('hashchange',sync);document.getElementById('enter-portfolio').addEventListener('click',function(){root.classList.remove('intro-open')});})();
+</script>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
