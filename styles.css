@@ -722,9 +722,8 @@ body:has(#journals):has(#builds) .site-header{background-color:rgba(7,31,53,.88)
 /* Compact, centered homepage title block */
 .hero.hero-fullbleed{min-height:clamp(360px,60svh,620px);padding:2.5rem 1rem;box-sizing:border-box;}
 .hero-fullbleed .hero-copy{width:100%;max-width:60rem;box-sizing:border-box;text-align:center;margin:0 auto;padding:1.5rem clamp(.5rem,3vw,2rem);}
-.hero-fullbleed .westworld-title,.hero-fullbleed .hero-team-name{font-family:inherit;font-weight:900;letter-spacing:.025em;text-shadow:0 4px 20px rgba(0,12,32,.9),0 0 45px rgba(131,234,255,.65);color:#fff;text-align:center;}
+.hero-fullbleed .westworld-title{font-family:inherit;font-weight:900;letter-spacing:.025em;text-shadow:0 4px 20px rgba(0,12,32,.9),0 0 45px rgba(131,234,255,.65);color:#fff;text-align:center;}
 .hero-fullbleed .westworld-title{display:block;width:100%;font-size:clamp(2rem,7.5vw,6rem);line-height:1.05;margin:.65rem auto;}
-.hero-fullbleed .hero-team-name{display:block;font-size:clamp(1.25rem,3.5vw,2.5rem);margin:1rem auto 0;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;}
 .hero-fullbleed .hero-subtitle{font-size:clamp(1rem,2.2vw,1.6rem);margin:0 auto;}
 .hero-fullbleed .eyebrow{font-size:clamp(.65rem,1.4vw,.8rem);letter-spacing:.15em;margin:0 auto;}
 .hero-fullbleed .hero-semester{font-size:.75rem;margin:.65rem auto 0;}
